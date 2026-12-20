@@ -1,0 +1,141 @@
+1. UPDATE MASTER PRODUCT
+================================================================================
+cURL:
+curl -X PUT "http://localhost/v1/smc/admin/api/UpdateMasterProduct.php" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "product_id": "SMC-00001",
+    "product_name": "Galaxy Star Kids Backpack Pro",
+    "generic_name": "School Backpack",
+    "gst": "18%",
+    "brand": "SMC",
+    "category_id": "SMC-CATE-0001",
+    "material": "Polyester",
+    "pattern": "Star",
+    "character_name": "Galaxy",
+    "gender": "Unisex",
+    "class_type": "1-4",
+    "backpack_style": "Regular",
+    "capacity": "18L",
+    "net_quantity": 1,
+    "recommended_age": "6-10",
+    "country_of_origin": "India",
+    "net_weight": "0.45 kg",
+    "features": ["Water Resistant", "Padded Straps"],
+    "short_description": "Lightweight kids backpack",
+    "full_description": "Durable school backpack with padded support",
+    "homepage_banner_enabled": 0,
+    "is_live": 1,
+    "is_new_arrival": 1,
+    "show_in_card_slider": 0,
+    "is_published": 1,
+    "is_visible_on_website": 1,
+    "status": "published"
+  }'
+
+Request:
+{
+  "product_id": "SMC-00001",
+  "product_name": "Galaxy Star Kids Backpack Pro",
+  "generic_name": "School Backpack",
+  "gst": "18%",
+  "brand": "SMC",
+  "category_id": "SMC-CATE-0001",
+  "material": "Polyester",
+  "pattern": "Star",
+  "character_name": "Galaxy",
+  "gender": "Unisex",
+  "class_type": "1-4",
+  "backpack_style": "Regular",
+  "capacity": "18L",
+  "net_quantity": 1,
+  "recommended_age": "6-10",
+  "country_of_origin": "India",
+  "net_weight": "0.45 kg",
+  "features": ["Water Resistant", "Padded Straps"],
+  "short_description": "Lightweight kids backpack",
+  "full_description": "Durable school backpack with padded support",
+  "homepage_banner_enabled": 0,
+  "is_live": 1,
+  "is_new_arrival": 1,
+  "show_in_card_slider": 0,
+  "is_published": 1,
+  "is_visible_on_website": 1,
+  "status": "published"
+}
+
+Response:
+{
+  "status": true,
+  "message": "Product updated successfully",
+  "id": 1,
+  "product_id": "SMC-00001",
+  "product": {
+    "id": 1,
+    "product_id": "SMC-00001",
+    "product_name": "Galaxy Star Kids Backpack Pro",
+    "generic_name": "School Backpack",
+    "gst": "18%",
+    "brand": "SMC",
+    "category_id": 1,
+    "status": "published"
+  }
+}
+
+
+2. DELETE MASTER PRODUCT
+================================================================================
+cURL:
+curl -X DELETE "http://localhost/v1/smc/admin/api/DeleteMasterProduct.php" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "product_id": "SMC-00001"
+  }'
+
+Request:
+{
+  "product_id": "SMC-00001"
+}
+
+Response:
+{
+  "status": true,
+  "message": "Product deleted successfully",
+  "deleted": {
+    "id": 1,
+    "product_id": "SMC-00001",
+    "product_name": "Galaxy Star Kids Backpack Pro",
+    "deleted_variants": 2,
+    "deleted_images": 4,
+    "deleted_files": 4
+  }
+}
+
+
+3. DELETE PRODUCT VARIANT
+================================================================================
+cURL:
+curl -X DELETE "http://localhost/v1/smc/admin/api/DeleteProductVariant.php" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "variant_id": "PROD_VAR_00001"
+  }'
+
+Request:
+{
+  "variant_id": "PROD_VAR_00001"
+}
+
+Response:
+{
+  "status": true,
+  "message": "Product variant deleted successfully",
+  "deleted": {
+    "id": 5,
+    "variant_id": "PROD_VAR_00001",
+    "product_id": "SMC-00001",
+    "sku": "BAG-NAVY-M",
+    "deleted_images": 2,
+    "deleted_files": 2
+  }
+}
